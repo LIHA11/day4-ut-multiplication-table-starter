@@ -26,23 +26,20 @@ public class WordFrequencyGame {
     }
 
     private String composeOutput(List<Input> frequencies) {
-        StringJoiner joiner = new StringJoiner("\n");
-        for (Input w : frequencies) {
-            String s = w.value() + " " + w.wordCount();
-            joiner.add(s);
-        }
-        return joiner.toString();
+        return frequencies.stream()
+                .map(w -> w.value() + " " + w.wordCount())
+                .collect(java.util.stream.Collectors.joining("\n"));
     }
 
     private List<Input> countFrequencies(String[] words) {
-        Map<String, Integer> freqMap = new HashMap<>();
-        for (String word : words) {
-            freqMap.put(word, freqMap.getOrDefault(word, 0) + 1);
-        }
-        List<Input> frequencies = new ArrayList<>();
-        for (Map.Entry<String, Integer> entry : freqMap.entrySet()) {
-            frequencies.add(new Input(entry.getKey(), entry.getValue()));
-        }
-        return frequencies;
+        Map<String, Integer> freqMap = java.util.Arrays.stream(words)
+                .collect(java.util.stream.Collectors.toMap(
+                        word -> word,
+                        word -> 1,
+                        Integer::sum
+                ));
+        return freqMap.entrySet().stream()
+                .map(e -> new Input(e.getKey(), e.getValue()))
+                .collect(java.util.stream.Collectors.toList());
     }
 }
