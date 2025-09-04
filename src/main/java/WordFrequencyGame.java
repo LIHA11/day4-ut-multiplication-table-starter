@@ -63,6 +63,4 @@ public class WordFrequencyGame {
         }
         return map;
     }
-
-
 }
