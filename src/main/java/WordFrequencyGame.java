@@ -29,8 +29,6 @@ public class WordFrequencyGame {
                 }
                 return joiner.toString();
             } catch (Exception e) {
-
-
                 return "Calculate Error";
             }
         }
@@ -51,8 +49,7 @@ public class WordFrequencyGame {
             Input input = new Input(entry.getKey(), entry.getValue().size());
             list.add(input);
         }
-        inputList = list;
-        return inputList;
+        return list;
     }
 
 
